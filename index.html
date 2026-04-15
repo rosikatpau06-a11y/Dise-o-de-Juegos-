@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA: Metodología de Diseño de Videojuegos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-pink: #ff007f;
+            --dark-bg: #020617;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #f1f5f9;
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .sidebar-item {
+            border-left: 4px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-item.active {
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.1) 0%, transparent 100%);
+            border-left: 4px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .section-view { display: none; }
+        .section-view.active { display: block; animation: slideUp 0.5s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glow-text { text-shadow: 0 0 15px currentColor; }
+        
+        .image-container {
+            position: relative;
+            height: 200px;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-cover: cover;
+            filter: grayscale(40%) brightness(0.7);
+            transition: 0.5s;
+        }
+
+        .image-container:hover img {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.05);
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 10px; }
+    </style>
+</head>
+<body class="flex h-screen w-full">
+
+    <!-- BARRA LATERAL NAV -->
+    <aside class="w-80 bg-slate-950 border-r border-white/10 flex flex-col z-40">
+        <div class="p-8 border-b border-white/5 bg-black/20">
+            <div class="text-[10px] tracking-[0.5em] text-cyan-400 font-bold mb-2 uppercase">SENA Especialización</div>
+            <h1 class="font-orbitron text-xl font-black text-white italic">GAME<span class="text-purple-500">LENS</span></h1>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto pt-2" id="nav-menu">
+            <!-- Items dinámicos -->
+        </nav>
+
+        <div class="p-6 border-t border-white/5 bg-slate-900/50">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                <span class="text-[10px] uppercase font-bold text-slate-400">Manual Técnico de Schell</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ÁREA DE CONTENIDO PRINCIPAL -->
+    <main class="flex-1 overflow-y-auto relative">
+        <!-- Decoración de fondo -->
+        <div class="fixed top-0 right-0 w-96 h-96 bg-cyan-500/5 blur-[120px] rounded-full"></div>
+        <div class="fixed bottom-0 left-0 w-96 h-96 bg-purple-500/5 blur-[120px] rounded-full"></div>
+
+        <div id="content-area" class="max-w-4xl mx-auto p-12 relative z-10">
+
+            <!-- 01. IMPORTANCIA -->
+            <section id="sec-1" class="section-view active">
+                <h2 class="font-orbitron text-5xl font-black mb-8 italic uppercase text-white leading-tight">01. Importancia de la <span class="text-cyan-400 glow-text">Metodología</span></h2>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000" alt="">
+                </div>
+                <div class="glass-panel p-8 rounded-2xl">
+                    <p class="text-xl text-slate-300 leading-relaxed mb-6">El diseño no es solo arte, es <span class="text-white font-bold">planeación estratégica</span>. El mercado exige productos que respondan a un público objetivo.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                            <h4 class="text-cyan-400 font-bold text-xs uppercase mb-2">Orden</h4>
+                            <p class="text-xs text-slate-400">Evita la pérdida de recursos humanos y financieros masivos.</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                            <h4 class="text-cyan-400 font-bold text-xs uppercase mb-2">Solución</h4>
+                            <p class="text-xs text-slate-400">Propone alternativas ante inconvenientes técnicos o creativos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02. CRITERIOS -->
+            <section id="sec-2" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-8 italic uppercase text-white">02. Criterios de <span class="text-purple-400 glow-text">Elección</span></h2>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000" alt="">
+                </div>
+                <div class="grid gap-4">
+                    <div class="glass-panel p-5 rounded-xl border-l-4 border-purple-500">
+                        <h4 class="text-white font-bold uppercase text-sm mb-1">Gestión de Riesgos</h4>
+                        <p class="text-xs text-slate-400">Detectar amenazas al proyecto en etapas tempranas.</p>
+                    </div>
+                    <div class="glass-panel p-5 rounded-xl border-l-4 border-purple-500">
+                        <h4 class="text-white font-bold uppercase text-sm mb-1">Recursos Humanos</h4>
+                        <p class="text-xs text-slate-400">Asignar el talento correcto a las tareas correctas.</p>
+                    </div>
+                    <div class="glass-panel p-5 rounded-xl border-l-4 border-purple-500">
+                        <h4 class="text-white font-bold uppercase text-sm mb-1">Consolidación del Cliente</h4>
+                        <p class="text-xs text-slate-400">Unificar la visión del que paga con el que ejecuta.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03. METODOLOGÍA POR LENTES -->
+            <section id="sec-3" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-8 italic uppercase text-white">03. Metodología de <span class="text-pink-400 glow-text">Lentes</span></h2>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ad5?auto=format&fit=crop&q=80&w=1000" alt="">
+                </div>
+                <div class="glass-panel p-8 rounded-2xl">
+                    <p class="text-slate-300 italic mb-6 leading-relaxed">"Jesse Schell propone que el diseño es una disciplina de introspección. Un lente es una pregunta que te obliga a salir de tu zona de confort."</p>
+                    <div class="p-6 bg-pink-500/10 border border-pink-500/20 rounded-xl">
+                        <h4 class="text-pink-400 font-bold text-xs uppercase mb-3">El Enfoque Schell</h4>
+                        <p class="text-sm text-slate-400">No hay una receta única. Hay 100 lentes (preguntas) para analizar el juego, el equipo y la viabilidad.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04. FUNDAMENTOS (LOS 4 ELEMENTOS) -->
+            <section id="sec-4" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-8 italic uppercase text-white">04. Fundamentos: <span class="text-cyan-400">Los 4 Elementos</span></h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-panel p-6 rounded-2xl border-t-2 border-cyan-500">
+                        <div class="text-3xl mb-3">⚙️</div>
+                        <h4 class="text-white font-bold uppercase text-xs mb-2">Mecánicas</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Reglas, procedimientos y objetivos. El sistema de juego que no se ve pero se siente.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-t-2 border-purple-500">
+                        <div class="text-3xl mb-3">📖</div>
+                        <h4 class="text-white font-bold uppercase text-xs mb-2">Historia</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Secuencia de eventos y contexto. Puede ser explícita o sugerida por el entorno.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-t-2 border-pink-500">
+                        <div class="text-3xl mb-3">🎨</div>
+                        <h4 class="text-white font-bold uppercase text-xs mb-2">Estética</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Apariencia visual, banda sonora y sensaciones táctiles. La inmersión pura.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-t-2 border-amber-500">
+                        <div class="text-3xl mb-3">💻</div>
+                        <h4 class="text-white font-bold uppercase text-xs mb-2">Tecnología</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">El soporte físico. Desde un mazo de cartas hasta motores gráficos como Unreal.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 05. MITOS -->
+            <section id="sec-5" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-8 italic uppercase text-white">05. Mitos del <span class="text-red-500">Diseño</span></h2>
+                <div class="space-y-4">
+                    <div class="glass-panel p-6 rounded-xl flex items-center gap-6 border border-red-500/20">
+                        <div class="text-3xl">🧩</div>
+                        <div>
+                            <h4 class="text-white font-bold text-xs uppercase">El Mito del Código</h4>
+                            <p class="text-xs text-slate-400 mt-1">"Diseñar es programar". El diseño es arquitectura de experiencias, la programación es solo una herramienta.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 rounded-xl flex items-center gap-6 border border-red-500/20">
+                        <div class="text-3xl">🎲</div>
+                        <div>
+                            <h4 class="text-white font-bold text-xs uppercase">El Mito Digital</h4>
+                            <p class="text-xs text-slate-400 mt-1">Ignorar los juegos de mesa es un error. En ellos se aprenden las mecánicas más puras y equilibradas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 06. ROLES Y LENGUAJE -->
+            <section id="sec-6" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-8 italic uppercase text-white">06. Roles y <span class="text-indigo-400">Lenguaje</span></h2>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=1000" alt="">
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-indigo-400 font-bold uppercase text-xs mb-4">El Diseñador</h4>
+                        <p class="text-sm text-slate-400">Su labor principal es <span class="text-white">Escuchar</span>. Debe integrar las necesidades del cliente, las ideas del equipo y los deseos del jugador.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-indigo-400 font-bold uppercase text-xs mb-4">El Desarrollador</h4>
+                        <p class="text-sm text-slate-400">Es cualquier persona que genera <span class="text-white">Activos (Assets)</span>. Desde el programador hasta el que dibuja una textura o compone un riff.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 07. ITERACIÓN -->
+            <section id="sec-7" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-8 italic uppercase text-white">07. La Regla de la <span class="text-orange-400">Iteración</span></h2>
+                <div class="glass-panel p-10 rounded-3xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 text-orange-400/10 font-black text-6xl">LOOP</div>
+                    <p class="text-2xl font-bold text-orange-400 mb-8 italic">"Falla rápido para triunfar temprano."</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-white/5 rounded-full border border-orange-400/30 text-[10px] font-bold uppercase">1. Idea</span>
+                        <span class="px-4 py-2 bg-white/5 rounded-full border border-orange-400/30 text-[10px] font-bold uppercase">2. Diseño</span>
+                        <span class="px-4 py-2 bg-white/5 rounded-full border border-orange-400/30 text-[10px] font-bold uppercase">3. Prototipo</span>
+                        <span class="px-4 py-2 bg-white/5 rounded-full border border-orange-400/30 text-[10px] font-bold uppercase">4. Testeo</span>
+                        <span class="px-4 py-2 bg-white/5 rounded-full border border-orange-400/30 text-[10px] font-bold uppercase">5. Evaluación</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 08. LA TRÍADA -->
+            <section id="sec-8" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-10 italic uppercase text-white">08. La <span class="text-pink-400">Tríada</span> de Diseño</h2>
+                <div class="flex flex-col items-center">
+                    <div class="w-72 h-72 border-2 border-dashed border-pink-400/30 rounded-full flex items-center justify-center relative animate-[spin_30s_linear_infinite]">
+                        <div class="absolute -top-6 bg-slate-950 p-3 rounded-xl border border-pink-400 text-pink-400 font-bold text-xs uppercase">Juego</div>
+                        <div class="absolute -bottom-6 -left-6 bg-slate-950 p-3 rounded-xl border border-cyan-400 text-cyan-400 font-bold text-xs uppercase">Jugador</div>
+                        <div class="absolute -bottom-6 -right-6 bg-slate-950 p-3 rounded-xl border border-purple-400 text-purple-400 font-bold text-xs uppercase">Experiencia</div>
+                    </div>
+                    <div class="mt-16 glass-panel p-8 rounded-2xl text-center">
+                        <p class="text-sm text-slate-400 leading-relaxed italic">"El diseñador no crea el juego. El diseñador crea el medio (juego) para que un ser humano (jugador) viva un evento mental (experiencia)."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 09. EVALUACIÓN Y FILTROS -->
+            <section id="sec-9" class="section-view">
+                <h2 class="font-orbitron text-4xl font-black mb-8 italic uppercase text-white">09. Los <span class="text-emerald-400">8 Filtros</span> Finales</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">1. Estética</h5>
+                        <p class="text-[10px] text-slate-400">¿Se percibe bien?</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">2. Audiencia</h5>
+                        <p class="text-[10px] text-slate-400">¿Aceptación del público?</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">3. Diseño</h5>
+                        <p class="text-[10px] text-slate-400">¿Sólido y coherente?</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">4. Innovación</h5>
+                        <p class="text-[10px] text-slate-400">¿Es algo nuevo?</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">5. Económico</h5>
+                        <p class="text-[10px] text-slate-400">¿Es rentable?</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">6. Técnico</h5>
+                        <p class="text-[10px] text-slate-400">¿Es posible construirlo?</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">7. Cliente</h5>
+                        <p class="text-[10px] text-slate-400">¿Cumple requerimientos?</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-2 border-emerald-500">
+                        <h5 class="text-emerald-400 font-bold text-[10px] uppercase">8. Diversión</h5>
+                        <p class="text-[10px] text-slate-400">¿Se divierten los testers?</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const navItems = [
+            { id: 1, label: "01. Importancia", icon: "🚀" },
+            { id: 2, label: "02. Criterios", icon: "⚖️" },
+            { id: 3, label: "03. Metodología", icon: "👁️" },
+            { id: 4, label: "04. Fundamentos", icon: "💎" },
+            { id: 5, label: "05. Mitos", icon: "👾" },
+            { id: 6, label: "06. Lenguaje", icon: "👤" },
+            { id: 7, label: "07. Iteración", icon: "🔄" },
+            { id: 8, label: "08. Tríada", icon: "🔺" },
+            { id: 9, label: "09. Evaluación", icon: "🏆" }
+        ];
+
+        const navMenu = document.getElementById('nav-menu');
+
+        navItems.forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = `sidebar-item w-full flex items-center gap-4 px-8 py-5 text-xs font-bold uppercase tracking-[0.1em] ${item.id === 1 ? 'active' : 'text-slate-500 hover:text-slate-300'}`;
+            btn.innerHTML = `<span class="text-lg">${item.icon}</span> ${item.label}`;
+            
+            btn.onclick = () => {
+                document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active', 'text-cyan-400'));
+                btn.classList.add('active');
+                
+                document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(`sec-${item.id}`);
+                if(target) target.classList.add('active');
+                
+                // Scroll al inicio del contenido
+                document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            navMenu.appendChild(btn);
+        });
+    </script>
+</body>
+</html>
